@@ -1,0 +1,26 @@
+{
+  "blocked_by": {
+    "B": [
+      "A"
+    ],
+    "D": [
+      "B",
+      "C"
+    ]
+  },
+  "human_decision": [
+    "F",
+    "G"
+  ],
+  "parallel": [
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M"
+  ],
+  "regression": [
+    "E"
+  ]
+}
