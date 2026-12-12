@@ -12,7 +12,8 @@ class DepositBalanceTests(unittest.TestCase):
             (0, 0, 0),
             (99, 99, 0),
             (99, 0, 9900),
-            (99, 98, 100),
+            (2, 2, 0),
+            (2, 1, 100),
         )
         for issued, returned, expected in cases:
             with self.subTest(issued=issued, returned=returned):
