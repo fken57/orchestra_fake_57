@@ -7,8 +7,13 @@ class AfterVoucherTests(unittest.TestCase):
     def test_subtracts_face_value_from_total(self):
         self.assertEqual(after_voucher(800, 300), 500)
 
-    def test_returns_zero_when_face_value_covers_total(self):
-        for total, face in ((300, 300), (200, 300), (0, 300)):
+    def test_handles_totals_at_face_value_boundary(self):
+        for total, expected in ((299, 0), (300, 0), (301, 1)):
+            with self.subTest(total=total):
+                self.assertEqual(after_voucher(total, 300), expected)
+
+    def test_returns_zero_when_face_value_exceeds_total(self):
+        for total, face in ((200, 300), (0, 300)):
             with self.subTest(total=total, face=face):
                 self.assertEqual(after_voucher(total, face), 0)
 
