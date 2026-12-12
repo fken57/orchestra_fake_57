@@ -5,4 +5,4 @@ from .validation import integer
 
 def is_open(minute: int) -> bool:
     integer(minute, 0, 1439)
-    return 660 <= minute <= 1200
+    return 660 <= minute < 1200
