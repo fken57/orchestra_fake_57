@@ -1,0 +1,38 @@
+name: Verify issue dependencies
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/fixture-dependencies.yml
+
+permissions:
+  issues: write
+
+jobs:
+  link-fixtures:
+    if: github.repository == 'fken57/orchestra_fake_57' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Add only missing fixture links and read them back
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          api="repos/fken57/orchestra_fake_57/issues"
+          link() {
+            local child="$1" parent="$2" id="$3" path
+            path="$api/$child/dependencies/blocked_by"
+            test "$(gh api "$api/$parent" --jq .id)" = "$id"
+            if ! gh api "$path" --paginate --jq '.[].number' | grep -Fx "$parent"; then
+              gh api "$path" --method POST -F issue_id="$id" --silent
+            fi
+            gh api "$path" --paginate --jq '.[].number' | grep -Fx "$parent"
+            echo "Verified #$child depends on #$parent" >> "$GITHUB_STEP_SUMMARY"
+          }
+          link 2 1 6963000506
+          link 4 2 6963001456
+          link 4 3 6963001701
